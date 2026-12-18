@@ -1,0 +1,50 @@
+VigiaDNS — versão leve, sem terminal, com ícone na bandeja
+==========================================================
+
+GERAR O .EXE (no seu Windows, uma vez só)
+-----------------------------------------
+1. Instale o Python 3.10+ de 64 bits (python.org), marcando
+   "Add python.exe to PATH".
+2. Dê dois cliques em build_exe.bat e espere terminar.
+3. Pronto: o programa fica em dist\VigiaDNS\VigiaDNS.exe
+4. Copie a pasta dist\VigiaDNS para onde quiser (ex.: C:\VigiaDNS)
+   e abra o VigiaDNS.exe. Ele pede permissão de administrador sozinho.
+
+USO NO DIA A DIA
+----------------
+- Ao abrir, NÃO aparece janela preta de terminal. O painel abre no
+  navegador (http://127.0.0.1:8765) e surge um ícone "V" verde na
+  bandeja do Windows, perto do relógio (se não vir, clique na setinha
+  ^ da bandeja). Cinza = proteção desligada.
+- Clique no ícone: abre o painel. Botão direito: status,
+  Pausar/Retomar proteção e Sair.
+- Para encerrar de verdade: botão direito no ícone > Sair
+  (isso restaura o DNS original). Fechar a aba do navegador NÃO
+  desliga a proteção.
+- Os dados ficam ao lado do .exe, nas pastas data\ e logs\.
+  Erros ficam em logs\vigiadns.log.
+- Debug (ver mensagens no terminal): python main.py --console
+
+O QUE FICOU MAIS LEVE
+---------------------
+- Log duplicado em arquivo (events.jsonl) desligado: cada evento já
+  fica no banco; era escrita em disco em dobro.
+- Atribuição de processo: PowerShell no máximo 1x a cada 5 s
+  (antes 1x por segundo) e uma varredura de sockets em vez de duas.
+- Captura: tabela de processos a cada 5 s, gravação a cada 3 s,
+  cache IP->domínio em memória (menos escrita no banco por pacote).
+- Eventos gravados em lotes maiores; retenção de 7 dias / 50 mil
+  registros (antes 14 dias / 200 mil).
+- Painel atualiza a cada 5 s (antes 2,5 s) e busca listas menores.
+- Vigilância a cada 30 s; diagnóstico completo continua a cada
+  ~15 min. Cache DNS de respostas mantido (5 mil entradas).
+- O bloqueio em si não mudou: mesmos perfis e listas (use o Alto).
+
+OBSERVAÇÕES
+-----------
+- O .exe é "pasta" (onedir), não arquivo único: abre mais rápido e
+  não extrai tudo a cada início. Mantenha a pasta inteira junta.
+- Antivírus pode estranhar .exe novo sem assinatura; se bloquear,
+  permita o VigiaDNS.exe (ele usa o driver WinDivert, como antes).
+- Anúncio do YouTube continua fora do alcance do DNS (mesmo domínio
+  do vídeo): extensão no navegador ou o Music Lite.

@@ -1,0 +1,5 @@
+dnslib==0.9.26
+pydivert==2.1.0
+psutil>=5.9,<7
+pystray>=0.19,<1
+Pillow>=10,<12

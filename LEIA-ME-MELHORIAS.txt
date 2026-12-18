@@ -1,0 +1,36 @@
+VigiaDNS — versão melhorada (base v0.5.4)
+=========================================
+
+O QUE MUDOU
+1. Listas mais fortes: cada perfil agora combina a lista principal HaGeZi
+   com listas complementares da mesma fonte:
+   - Fake (golpes e sites falsos)
+   - TIF (malware e phishing; mini/medium/completa conforme o perfil)
+   - PopUp Ads (pop-ups), nos perfis Alto e Máximo
+   Antes era uma lista só por perfil.
+2. Padrões mais fortes em instalação nova: perfil "Médio" (antes "Leve")
+   e "Bloquear provedores DoH" ligado (antes desligado), para o navegador
+   não contornar o filtro com DNS seguro manual.
+   ATENÇÃO: se você já usa o programa, suas configurações atuais são
+   mantidas. Para aproveitar: no painel, troque a Intensidade para
+   "Alto" (ou "Máximo"), marque "Bloquear provedores de DNS
+   criptografado (DoH)" e clique em "Atualizar lista agora".
+3. Cache de respostas DNS no servidor local (respeita o TTL, teto de
+   5 minutos): consulta repetida não vai mais ao upstream toda vez.
+4. Diagnóstico automático a cada ~15 minutos (antes a cada 1 minuto).
+   O diagnóstico limpa o cache DNS do Windows; fazendo isso toda hora,
+   tudo tinha que ser resolvido de novo e a navegação ficava lenta.
+
+COMO USAR
+- Descompacte numa pasta nova e rode INICIAR_VIGIADNS.bat (administrador),
+  igual à versão anterior. Painel: http://127.0.0.1:8765
+- Se algo parar de funcionar num site/app, use a aba "Bloqueados" e
+  clique em "Liberar" no domínio, um por vez.
+
+LIMITES HONESTOS
+- Anúncio do YouTube continua fora do alcance do DNS: ele vem do mesmo
+  domínio do vídeo. Para YouTube, extensão no navegador ou o app
+  Music Lite.
+- Perfil Máximo pode quebrar sites/apps; Alto é o equilíbrio recomendado.
+- A lentidão geral do PC após atualizar para o Windows 11 provavelmente
+  não é só o VigiaDNS; os itens 3 e 4 reduzem a parte dele.

@@ -1,0 +1,18 @@
+# Dados e logs locais (nunca subir)
+data/
+logs/
+*.db
+*.sqlite
+*.sqlite3
+*.jsonl
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Build do executável
+build/
+dist/
+*.exe
